@@ -2,38 +2,60 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="description" content="Maître Johnny MWANGAL, Conseiller d'entreprise GUC/Kolwezi : création d'entreprise, droit des affaires et droit minier en RDC.">
+    <meta name="theme-color" content="#1a2b4c">
     <title>Maître Johnny MWANGAL | Conseiller d'Entreprise</title>
-    
+
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
-    
+
     <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+
     <style>
-        /* --- VARIABLES COULEURS --- */
+        /* =========================================
+           VARIABLES
+           ========================================= */
         :root {
-            --primary-color: #1a2b4c; 
-            --accent-color: #b8860b; 
+            --primary-color: #1a2b4c;
+            --accent-color: #b8860b;
             --text-color: #333;
             --light-bg: #f8f9fa;
             --white: #ffffff;
             --official-green: #006400;
             --whatsapp-green: #25D366;
+            --whatsapp-dark: #128C7E;
+
+            --header-h: 96px;                 /* hauteur approximative de l'en-tête (mise à jour par JS) */
+            --section-x: clamp(16px, 6vw, 96px);
+            --section-y: clamp(40px, 7vw, 80px);
         }
 
-        /* --- RESET & BASE --- */
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-        body { font-family: 'Lato', sans-serif; color: var(--text-color); line-height: 1.5; background-color: var(--white); overflow-x: hidden; }
-        h1, h2, h3 { font-family: 'Playfair Display', serif; color: var(--primary-color); }
+        /* =========================================
+           RESET & BASE
+           ========================================= */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+        body {
+            font-family: 'Lato', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+            color: var(--text-color);
+            line-height: 1.6;
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+        h1, h2, h3 { font-family: 'Playfair Display', Georgia, 'Times New Roman', serif; color: var(--primary-color); line-height: 1.2; }
         a { text-decoration: none; color: inherit; }
+        img { max-width: 100%; height: auto; display: block; }
+        button { font: inherit; }
+        section[id] { scroll-margin-top: var(--header-h); }
+
+        :focus-visible { outline: 3px solid var(--accent-color); outline-offset: 3px; }
 
         /* =========================================
-           EN-TÊTE ULTRA-RÉDUIT
+           EN-TÊTE COMPACT
            ========================================= */
         header {
             background: var(--white);
@@ -42,53 +64,53 @@
             top: 0;
             z-index: 1000;
             width: 100%;
+            padding-top: env(safe-area-inset-top, 0px);
         }
 
         .institutional-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 5px 3%; /* Padding très réduit */
+            gap: 8px;
+            padding: 6px clamp(8px, 3vw, 40px);
             min-height: 50px;
         }
 
-        /* Logos très petits */
-        .logo-img { 
-            height: 35px; /* Réduit à 35px */
-            width: auto; 
-            object-fit: contain; 
+        .logo-img {
+            height: clamp(30px, 4vw, 44px);
+            width: auto;
+            flex: 0 0 auto;
+            object-fit: contain;
         }
 
-        .institutional-text { text-align: center; flex-grow: 1; padding: 0 10px; }
+        .institutional-text { text-align: center; flex: 1 1 auto; padding: 0 6px; min-width: 0; }
 
-        /* Textes très serrés */
         .institutional-text h1 {
-            font-family: 'Playfair Display', serif;
             color: var(--official-green);
-            font-size: 0.9rem; /* Réduit */
+            font-size: clamp(0.7rem, 1.6vw, 1rem);
             text-transform: uppercase;
             font-weight: 700;
             letter-spacing: 0.5px;
             margin-bottom: 1px;
-            line-height: 1.1;
+            line-height: 1.15;
         }
-
-        .institutional-text h2 { 
-            font-size: 0.65rem; 
-            color: #333; 
-            font-weight: 700; 
-            text-transform: uppercase; 
-            margin-bottom: 1px; 
-            line-height: 1.1;
+        .institutional-text h2 {
+            font-family: 'Lato', sans-serif;
+            font-size: clamp(0.55rem, 1.2vw, 0.75rem);
+            color: #333;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 1px;
+            line-height: 1.15;
         }
-        
-        .institutional-text h3 { 
-            font-size: 0.6rem; 
-            color: #555; 
-            font-weight: 500; 
-            text-transform: uppercase; 
-            font-style: italic; 
-            line-height: 1.1;
+        .institutional-text h3 {
+            font-family: 'Lato', sans-serif;
+            font-size: clamp(0.5rem, 1.1vw, 0.7rem);
+            color: #555;
+            font-weight: 500;
+            text-transform: uppercase;
+            font-style: italic;
+            line-height: 1.15;
         }
 
         .tricolor-line {
@@ -96,17 +118,16 @@
             background: linear-gradient(to right, #007fff 33.33%, #f7d117 33.33%, #f7d117 66.66%, #ce1126 66.66%);
         }
 
-        /* Barre de Navigation Compacte */
-        .nav-bar { display: flex; justify-content: center; padding: 5px 0; background-color: var(--white); }
-        nav ul { display: flex; list-style: none; gap: 25px; }
+        .nav-bar { display: flex; justify-content: center; padding: 6px 8px; background-color: var(--white); }
+        nav ul { display: flex; list-style: none; gap: clamp(14px, 3vw, 30px); }
         nav ul li a {
-            font-weight: 700; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.5px;
+            display: inline-block;
+            font-weight: 700; text-transform: uppercase; font-size: clamp(0.7rem, 1.4vw, 0.8rem); letter-spacing: 0.5px;
             color: var(--primary-color); transition: color 0.3s; position: relative;
-            padding-bottom: 2px;
+            padding: 6px 2px;
         }
-        
         nav ul li a::after {
-            content: ''; position: absolute; width: 0; height: 1px; bottom: 0;
+            content: ''; position: absolute; width: 0; height: 2px; bottom: 2px;
             left: 0; background-color: var(--accent-color); transition: width 0.3s;
         }
         nav ul li a:hover::after, nav ul li a.active::after { width: 100%; }
@@ -117,118 +138,138 @@
            ========================================= */
         .hero-carousel {
             position: relative;
-            height: 65vh; /* Prend plus de place puisqu'on a gagné de la place en haut */
+            height: 65vh;
+            height: 65svh;
+            min-height: 320px;
+            max-height: 720px;
             width: 100%;
             overflow: hidden;
             background-color: #000;
+            isolation: isolate;
         }
 
         .carousel-slide {
             position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
+            inset: 0;
             opacity: 0;
-            transition: opacity 1s ease-in-out;
+            visibility: hidden;
+            transition: opacity 1s ease-in-out, visibility 1s;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             text-align: center;
             color: var(--white);
-            padding: 0 15px;
+            padding: 0 clamp(12px, 4vw, 40px);
         }
 
         .carousel-slide::before {
             content: '';
             position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
+            inset: 0;
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
+            z-index: -2;
+        }
+        /* Voile sombre pour garder le texte lisible */
+        .carousel-slide::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.25), rgba(0,0,0,0.45));
             z-index: -1;
         }
 
-        .carousel-slide.active { opacity: 1; }
+        .carousel-slide.active { opacity: 1; visibility: visible; }
 
-        /* Images */
         .slide-1::before { background-image: url('guichet unique.jpg'); }
         .slide-2::before { background-image: url('jrd.jfif'); }
         .slide-3::before { background-image: url('br.jfif'); }
         .slide-4::before { background-image: url('logo.jpeg'); }
 
         .carousel-content { z-index: 10; max-width: 800px; padding: 20px; }
-        
-        .carousel-content h1 { 
-            font-size: 2.8rem; 
-            color: var(--white); 
-            margin-bottom: 10px; 
-            text-shadow: 2px 2px 8px rgba(0,0,0,0.9), -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000; 
+
+        .carousel-content h1 {
+            font-size: clamp(1.5rem, 5vw, 2.8rem);
+            color: var(--white);
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.9), -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
         }
-        
-        .carousel-content p { 
-            font-size: 1.1rem; 
-            color: #f0f0f0; 
-            font-weight: 700; 
+        .carousel-content p {
+            font-size: clamp(0.9rem, 2.2vw, 1.1rem);
+            color: #f0f0f0;
+            font-weight: 700;
             text-shadow: 2px 2px 6px rgba(0,0,0,0.9), -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
         }
 
         .carousel-btn {
             position: absolute; top: 50%; transform: translateY(-50%);
             background: rgba(0, 0, 0, 0.4); color: white; border: none;
-            padding: 12px; cursor: pointer; font-size: 1.2rem; z-index: 20;
+            width: 44px; height: 44px; cursor: pointer; font-size: 1.1rem; z-index: 20;
             transition: background 0.3s; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
         }
         .carousel-btn:hover { background: var(--accent-color); }
         .btn-prev { left: 15px; }
         .btn-next { right: 15px; }
 
-        .carousel-dots { position: absolute; bottom: 15px; width: 100%; text-align: center; z-index: 20; }
+        .carousel-dots { position: absolute; bottom: 12px; width: 100%; display: flex; justify-content: center; gap: 4px; z-index: 20; }
         .dot {
-            display: inline-block; width: 10px; height: 10px; margin: 0 4px;
-            background-color: rgba(255,255,255,0.5); border-radius: 50%; cursor: pointer; transition: background 0.3s;
+            width: 24px; height: 24px; border: 0; background: transparent; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; padding: 0;
         }
-        .dot.active { background-color: var(--accent-color); transform: scale(1.2); }
+        .dot::before {
+            content: ''; width: 10px; height: 10px; border-radius: 50%;
+            background-color: rgba(255,255,255,0.55); transition: background 0.3s, transform 0.3s;
+        }
+        .dot.active::before { background-color: var(--accent-color); transform: scale(1.3); }
 
         /* =========================================
            SECTION PROFIL
            ========================================= */
-        .profile-section { 
-            position: relative; padding: 60px 8%; display: flex; align-items: center; gap: 40px; 
+        .profile-section {
+            position: relative; padding: var(--section-y) var(--section-x);
+            display: flex; align-items: center; gap: clamp(24px, 5vw, 56px);
             background-color: var(--white); overflow: hidden;
         }
-
         .profile-section::before {
             content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-            background-image: url('guichet unique.jpg'); background-size: contain; background-repeat: no-repeat;
-            width: 400px; height: 400px; opacity: 0.05; z-index: 0; pointer-events: none;
+            background-image: url('guichet unique.jpg'); background-size: contain; background-repeat: no-repeat; background-position: center;
+            width: min(400px, 80vw); height: min(400px, 80vw); opacity: 0.05; z-index: 0; pointer-events: none;
         }
 
-        .profile-image-container { flex: 1; position: relative; z-index: 1; }
+        .profile-image-container { flex: 1 1 0; position: relative; z-index: 1; min-width: 0; }
         .profile-image-container img {
             width: 100%; max-width: 350px; border-radius: 10px;
-            box-shadow: 15px 15px 0px var(--accent-color);
-            position: relative; z-index: 1; display: block; margin: 0 auto;
+            box-shadow: 15px 15px 0 var(--accent-color);
+            position: relative; z-index: 1; margin: 0 auto;
         }
-        
-        .profile-text { flex: 1.5; position: relative; z-index: 1; }
-        .profile-text h2 { font-size: 2.2rem; margin-bottom: 5px; }
+
+        .profile-text { flex: 1.5 1 0; position: relative; z-index: 1; min-width: 0; }
+        .profile-text h2 { font-size: clamp(1.7rem, 4vw, 2.2rem); margin-bottom: 5px; }
         .profile-text .subtitle { font-size: 1rem; color: var(--accent-color); font-weight: 700; margin-bottom: 15px; text-transform: uppercase; }
-        .profile-text p { font-size: 1rem; color: #555; margin-bottom: 25px; text-align: justify; }
+        .profile-text p { font-size: 1rem; color: #555; margin-bottom: 25px; text-align: justify; hyphens: auto; }
+        .profile-text p.subtitle { text-align: left; }
 
         .contact-list {
             display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
             background: var(--light-bg); padding: 20px; border-radius: 8px;
             border-left: 5px solid var(--primary-color); position: relative; z-index: 1;
         }
-        .contact-list-item { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; }
-        .contact-list-item i { color: var(--primary-color); font-size: 1rem; width: 20px; }
+        .contact-list-item { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; min-width: 0; }
+        .contact-list-item i { color: var(--primary-color); font-size: 1rem; width: 20px; text-align: center; flex: 0 0 20px; }
+        .contact-list-item span { overflow-wrap: anywhere; }
 
         /* =========================================
            SECTION EXPERTISE
            ========================================= */
-        .expertise { background-color: var(--light-bg); padding: 60px 8%; text-align: center; position: relative; z-index: 1; }
-        .expertise h2 { font-size: 2.2rem; margin-bottom: 40px; }
-        .grid-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; }
-        
+        .expertise { background-color: var(--light-bg); padding: var(--section-y) var(--section-x); text-align: center; position: relative; z-index: 1; }
+        .expertise h2 { font-size: clamp(1.7rem, 4vw, 2.2rem); margin-bottom: clamp(24px, 4vw, 40px); }
+        .grid-container {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+            gap: 25px; max-width: 1200px; margin: 0 auto;
+        }
         .card {
             background: var(--white); padding: 30px 20px; border-radius: 8px;
             box-shadow: 0 5px 15px rgba(0,0,0,0.05); border-top: 4px solid var(--primary-color);
@@ -241,91 +282,96 @@
         /* =========================================
            SECTION CONTACT
            ========================================= */
-        .contact-section { padding: 50px 8%; background: var(--primary-color); color: white; text-align: center; }
-        .contact-section h2 { color: white; margin-bottom: 15px; font-size: 2rem; }
+        .contact-section { padding: clamp(36px, 6vw, 60px) var(--section-x); background: var(--primary-color); color: white; text-align: center; }
+        .contact-section h2 { color: white; margin-bottom: 15px; font-size: clamp(1.6rem, 4vw, 2rem); }
         .contact-section p { margin-bottom: 25px; }
-        
+
         .btn-whatsapp {
             background-color: var(--whatsapp-green); color: white;
             padding: 12px 30px; border-radius: 50px; font-weight: bold;
-            font-size: 1rem; display: inline-flex; align-items: center; gap: 10px;
+            font-size: 1rem; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
             transition: background 0.3s, transform 0.3s;
             box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
         }
-        .btn-whatsapp:hover { background-color: #128C7E; transform: scale(1.05); }
+        .btn-whatsapp:hover { background-color: var(--whatsapp-dark); transform: scale(1.05); }
 
         .whatsapp-float {
-            position: fixed; width: 55px; height: 55px; bottom: 25px; right: 25px;
-            background-color: var(--whatsapp-green); color: #FFF; border-radius: 50px;
+            position: fixed; width: 55px; height: 55px;
+            bottom: calc(25px + env(safe-area-inset-bottom, 0px));
+            right: calc(25px + env(safe-area-inset-right, 0px));
+            background-color: var(--whatsapp-green); color: #FFF; border-radius: 50%;
             text-align: center; font-size: 28px; box-shadow: 2px 2px 10px rgba(0,0,0,0.3);
             z-index: 1000; display: flex; align-items: center; justify-content: center;
             transition: background 0.3s, transform 0.3s;
         }
-        .whatsapp-float:hover { background-color: #128C7E; transform: scale(1.1); }
-        
+        .whatsapp-float:hover { background-color: var(--whatsapp-dark); transform: scale(1.1); }
         .whatsapp-float::before {
-            content: ''; position: absolute; width: 100%; height: 100%;
+            content: ''; position: absolute; inset: 0;
             background-color: var(--whatsapp-green); border-radius: 50%; z-index: -1;
             animation: pulse 2s infinite;
         }
-
         @keyframes pulse {
-            0% { transform: scale(1); opacity: 0.8; }
+            0%   { transform: scale(1);   opacity: 0.8; }
             100% { transform: scale(1.5); opacity: 0; }
         }
 
-        footer { background-color: #111; color: #888; text-align: center; padding: 15px; font-size: 0.8rem; }
+        footer { background-color: #111; color: #aaa; text-align: center; padding: 15px 15px calc(15px + env(safe-area-inset-bottom, 0px)); font-size: 0.8rem; }
 
         /* =========================================
            MEDIA QUERIES
            ========================================= */
+
+        /* Grands écrans */
+        @media (min-width: 1600px) {
+            html { font-size: 18px; }
+        }
+
+        /* Tablettes et petits ordinateurs */
         @media (max-width: 992px) {
-            .profile-section { flex-direction: column; padding: 50px 5%; text-align: center; gap: 30px; }
+            .profile-section { flex-direction: column; text-align: center; }
+            .profile-image-container { width: 100%; flex: none; }
+            .profile-text { width: 100%; flex: none; }
             .profile-text p { text-align: center; }
-            .profile-image-container img { box-shadow: 10px 10px 0px var(--accent-color); }
-            .contact-list { grid-template-columns: 1fr; text-align: left; }
-            .carousel-content h1 { font-size: 2.4rem; }
+            .profile-text p.subtitle { text-align: center; }
+            .profile-image-container img { box-shadow: 10px 10px 0 var(--accent-color); }
+            .contact-list { text-align: left; }
         }
 
+        /* Téléphones larges / petites tablettes */
         @media (max-width: 768px) {
-            /* En-tête ENCORE PLUS compact sur mobile */
-            .institutional-header { flex-direction: column; padding: 5px; min-height: auto; }
-            
-            .institutional-text h1 { font-size: 0.75rem; }
-            .institutional-text h2 { font-size: 0.55rem; }
-            .institutional-text h3 { font-size: 0.5rem; }
-            
-            /* Logos côte à côte pour gagner de la hauteur */
-            .logo-img { height: 30px; margin: 2px 10px; }
-            
-            /* On cache les logos sur mobile si on veut vraiment gagner de la place, 
-               mais ici on les garde petits. Pour les cacher, mettez display:none; */
-            
-            nav ul { gap: 15px; padding: 5px 0; }
-            nav ul li a { font-size: 0.7rem; }
-            
-            .hero-carousel { height: 55vh; }
-            .carousel-content h1 { font-size: 1.8rem; }
-            .carousel-content p { font-size: 0.9rem; }
+            .institutional-header { padding: 5px 8px; min-height: auto; }
             .carousel-btn { display: none; }
-            
-            .profile-text h2 { font-size: 1.8rem; }
-            .expertise h2, .contact-section h2 { font-size: 1.8rem; }
-            .contact-list-item { font-size: 0.85rem; }
-            
-            .whatsapp-float { bottom: 15px; right: 15px; width: 50px; height: 50px; font-size: 25px; }
+            .hero-carousel { height: 55vh; height: 55svh; }
+            .contact-list { grid-template-columns: 1fr; }
+            .contact-list-item { font-size: 0.88rem; }
+            .whatsapp-float { width: 50px; height: 50px; font-size: 25px; bottom: calc(15px + env(safe-area-inset-bottom, 0px)); right: calc(15px + env(safe-area-inset-right, 0px)); }
         }
 
+        /* Petits téléphones */
         @media (max-width: 480px) {
-            .carousel-content h1 { font-size: 1.5rem; }
-            .profile-image-container img { max-width: 280px; }
+            .profile-image-container img { max-width: 260px; box-shadow: 8px 8px 0 var(--accent-color); }
             .contact-list { padding: 15px; }
+            .card { padding: 24px 16px; }
+            .btn-whatsapp { width: 100%; max-width: 320px; padding: 14px 20px; }
+        }
+
+        /* Écrans très bas (téléphone en paysage) */
+        @media (max-height: 480px) and (orientation: landscape) {
+            .hero-carousel { height: 85vh; height: 85svh; }
+            header { position: static; }
+            :root { --header-h: 0px; }
+        }
+
+        /* Préférence : moins d'animations */
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { animation: none !important; transition: none !important; }
         }
     </style>
 </head>
 <body>
 
-    <!-- EN-TÊTE ULTRA-RÉDUIT -->
+    <!-- EN-TÊTE COMPACT -->
     <header>
         <div class="institutional-header">
             <img src="drapeau.jfif" alt="Drapeau RDC" class="logo-img">
@@ -337,9 +383,9 @@
             <img src="logo_guichet.jfif" alt="Logo Guichet Unique" class="logo-img">
         </div>
         <div class="tricolor-line"></div>
-        
+
         <div class="nav-bar">
-            <nav>
+            <nav aria-label="Navigation principale">
                 <ul>
                     <li><a href="#profile" class="nav-link">Profil</a></li>
                     <li><a href="#expertise" class="nav-link">Expertise</a></li>
@@ -350,28 +396,28 @@
     </header>
 
     <!-- CARROUSEL D'ACCUEIL -->
-    <section class="hero-carousel">
+    <section class="hero-carousel" aria-roledescription="carrousel" aria-label="Présentation">
         <div class="carousel-slide slide-1 active">
             <div class="carousel-content">
                 <h1>Maître Johnny MWANGAL</h1>
                 <p>Conseiller d'entreprise GUC/Kolwezi</p>
             </div>
         </div>
-        
+
         <div class="carousel-slide slide-2">
             <div class="carousel-content">
                 <h1>Votre Partenaire Juridique</h1>
                 <p>Expertise et accompagnement sur mesure pour vos projets.</p>
             </div>
         </div>
-        
+
         <div class="carousel-slide slide-3">
             <div class="carousel-content">
                 <h1>Création d'Entreprise</h1>
                 <p>Simplifiez vos démarches administratives en RDC.</p>
             </div>
         </div>
-        
+
         <div class="carousel-slide slide-4">
             <div class="carousel-content">
                 <h1>Conseil Stratégique</h1>
@@ -379,28 +425,28 @@
             </div>
         </div>
 
-        <button class="carousel-btn btn-prev" id="prevBtn"><i class="fa-solid fa-chevron-left"></i></button>
-        <button class="carousel-btn btn-next" id="nextBtn"><i class="fa-solid fa-chevron-right"></i></button>
-        
+        <button type="button" class="carousel-btn btn-prev" id="prevBtn" aria-label="Diapositive précédente"><i class="fa-solid fa-chevron-left"></i></button>
+        <button type="button" class="carousel-btn btn-next" id="nextBtn" aria-label="Diapositive suivante"><i class="fa-solid fa-chevron-right"></i></button>
+
         <div class="carousel-dots">
-            <span class="dot active" data-slide="0"></span>
-            <span class="dot" data-slide="1"></span>
-            <span class="dot" data-slide="2"></span>
-            <span class="dot" data-slide="3"></span>
+            <button type="button" class="dot active" data-slide="0" aria-label="Aller à la diapositive 1"></button>
+            <button type="button" class="dot" data-slide="1" aria-label="Aller à la diapositive 2"></button>
+            <button type="button" class="dot" data-slide="2" aria-label="Aller à la diapositive 3"></button>
+            <button type="button" class="dot" data-slide="3" aria-label="Aller à la diapositive 4"></button>
         </div>
     </section>
 
     <!-- SECTION PROFIL -->
     <section class="profile-section" id="profile">
         <div class="profile-image-container">
-            <img src="johnny.jpeg" alt="Maître Johnny MWANGAL">
+            <img src="johnny.jpeg" alt="Maître Johnny MWANGAL" loading="lazy">
         </div>
         <div class="profile-text">
             <h2>Maître Johnny MWANGAL</h2>
             <p class="subtitle">Conseiller d'entreprise GUC/Kolwezi</p>
             <p>
-                Basé à Kolwezi, j'accompagne les entrepreneurs et les entreprises dans leurs démarches juridiques et administratives. 
-                En tant que Conseiller au Guichet Unique de Création d'Entreprise (GUC), je facilite l'installation, 
+                Basé à Kolwezi, j'accompagne les entrepreneurs et les entreprises dans leurs démarches juridiques et administratives.
+                En tant que Conseiller au Guichet Unique de Création d'Entreprise (GUC), je facilite l'installation,
                 la conformité et le développement de vos activités en République Démocratique du Congo.
             </p>
             <div class="contact-list" id="card-info">
@@ -438,8 +484,8 @@
     <section class="contact-section" id="contact">
         <h2>Prêt à démarrer votre projet ?</h2>
         <p>Contactez-moi directement sur WhatsApp pour une réponse rapide.</p>
-        
-        <a href="https://wa.me/243976279494" target="_blank" class="btn-whatsapp">
+
+        <a href="https://wa.me/243976279494" target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
             <i class="fa-brands fa-whatsapp"></i> Discuter sur WhatsApp
         </a>
     </section>
@@ -449,13 +495,25 @@
     </footer>
 
     <!-- BOUTON WHATSAPP FLOTTANT -->
-    <a href="https://wa.me/243976279494" class="whatsapp-float" target="_blank" rel="noopener noreferrer">
+    <a href="https://wa.me/243976279494" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Discuter sur WhatsApp">
         <i class="fa-brands fa-whatsapp"></i>
     </a>
 
-    <!-- SCRIPT SUPABASE & CARROUSEL -->
+    <!-- SCRIPT CARROUSEL, MENU ET SUPABASE -->
     <script type="module">
+        import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+        /* --- HAUTEUR DE L'EN-TÊTE (pour le défilement vers les sections) --- */
+        const header = document.querySelector('header');
+        function updateHeaderHeight() {
+            document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px');
+        }
+        updateHeaderHeight();
+        window.addEventListener('resize', updateHeaderHeight);
+        window.addEventListener('load', updateHeaderHeight);
+
         /* --- LOGIQUE DU CARROUSEL --- */
+        const hero = document.querySelector('.hero-carousel');
         const slides = document.querySelectorAll('.carousel-slide');
         const dots = document.querySelectorAll('.dot');
         const prevBtn = document.getElementById('prevBtn');
@@ -469,80 +527,77 @@
             slides[index].classList.add('active');
             dots[index].classList.add('active');
         }
+        function nextSlide() { currentSlide = (currentSlide + 1) % slides.length; showSlide(currentSlide); }
+        function prevSlide() { currentSlide = (currentSlide - 1 + slides.length) % slides.length; showSlide(currentSlide); }
+        function startCarousel() { stopCarousel(); slideInterval = setInterval(nextSlide, 5000); }
+        function stopCarousel() { clearInterval(slideInterval); }
 
-        function nextSlide() {
-            currentSlide = (currentSlide + 1) % slides.length;
-            showSlide(currentSlide);
-        }
-
-        function prevSlide() {
-            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
-            showSlide(currentSlide);
-        }
-
-        function startCarousel() {
-            slideInterval = setInterval(nextSlide, 5000);
-        }
-
-        function stopCarousel() {
-            clearInterval(slideInterval);
-        }
-
-        nextBtn.addEventListener('click', () => { nextSlide(); stopCarousel(); startCarousel(); });
-        prevBtn.addEventListener('click', () => { prevSlide(); stopCarousel(); startCarousel(); });
-
+        nextBtn.addEventListener('click', () => { nextSlide(); startCarousel(); });
+        prevBtn.addEventListener('click', () => { prevSlide(); startCarousel(); });
         dots.forEach((dot, index) => {
-            dot.addEventListener('click', () => {
-                currentSlide = index;
-                showSlide(currentSlide);
-                stopCarousel();
-                startCarousel();
-            });
+            dot.addEventListener('click', () => { currentSlide = index; showSlide(index); startCarousel(); });
         });
 
-        startCarousel();
+        /* Balayage tactile (téléphone / tablette) */
+        let touchStartX = 0;
+        hero.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
+        hero.addEventListener('touchend', e => {
+            const dx = e.changedTouches[0].clientX - touchStartX;
+            if (Math.abs(dx) > 50) { dx < 0 ? nextSlide() : prevSlide(); startCarousel(); }
+        }, { passive: true });
+
+        /* Pause au survol (ordinateur) et quand l'onglet est caché */
+        hero.addEventListener('mouseenter', stopCarousel);
+        hero.addEventListener('mouseleave', startCarousel);
+        document.addEventListener('visibilitychange', () => { document.hidden ? stopCarousel() : startCarousel(); });
+
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) startCarousel();
 
         /* --- GESTION DU MENU ACTIF --- */
-        const sections = document.querySelectorAll('section');
+        const sections = document.querySelectorAll('section[id]');
         const navLinks = document.querySelectorAll('.nav-link');
+        let ticking = false;
 
-        window.addEventListener('scroll', () => {
+        function updateActiveLink() {
             let current = '';
+            const offset = header.offsetHeight + 40;
             sections.forEach(section => {
-                const sectionTop = section.offsetTop;
-                if (pageYOffset >= sectionTop - 100) {
-                    current = section.getAttribute('id');
-                }
+                if (window.scrollY >= section.offsetTop - offset) current = section.id;
             });
-
             navLinks.forEach(link => {
-                link.classList.remove('active');
-                if (link.getAttribute('href') === `#${current}`) {
-                    link.classList.add('active');
-                }
+                link.classList.toggle('active', link.getAttribute('href') === '#' + current);
             });
-        });
+            ticking = false;
+        }
+        window.addEventListener('scroll', () => {
+            if (!ticking) { requestAnimationFrame(updateActiveLink); ticking = true; }
+        }, { passive: true });
+        updateActiveLink();
 
         /* --- LOGIQUE SUPABASE --- */
         const SUPABASE_URL = 'VOTRE_URL_SUPABASE';
         const SUPABASE_ANON_KEY = 'VOTRE_CLE_ANON';
 
-        import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
-        const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        const escapeHTML = (str) => String(str).replace(/[&<>"']/g, c => ({
+            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[c]));
 
         async function fetchContactData() {
-            const { data, error } = await supabase.from('profiles').select('*').limit(1).single();
-            if (error) return; 
+            // Ne rien faire tant que les identifiants Supabase ne sont pas renseignés
+            if (!SUPABASE_URL.startsWith('http')) return;
 
-            if (data) {
-                const contactHTML = `
-                    <div class="contact-list-item"><i class="fa-solid fa-phone"></i><span>${data.phone1 || '+243 976 269 494'}</span></div>
-                    <div class="contact-list-item"><i class="fa-solid fa-phone"></i><span>${data.phone2 || '+243 972 399 476'}</span></div>
-                    <div class="contact-list-item"><i class="fa-solid fa-envelope"></i><span>${data.email || 'mwangalajohnny7@gmail.com'}</span></div>
-                    <div class="contact-list-item"><i class="fa-solid fa-house"></i><span>${data.address || '55. AV Manono, Q. Industriel, C. Manika'}</span></div>
+            try {
+                const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+                const { data, error } = await supabase.from('profiles').select('*').limit(1).single();
+                if (error || !data) return;
+
+                document.getElementById('card-info').innerHTML = `
+                    <div class="contact-list-item"><i class="fa-solid fa-phone"></i><span>${escapeHTML(data.phone1 || '+243 976 269 494')}</span></div>
+                    <div class="contact-list-item"><i class="fa-solid fa-phone"></i><span>${escapeHTML(data.phone2 || '+243 972 399 476')}</span></div>
+                    <div class="contact-list-item"><i class="fa-solid fa-envelope"></i><span>${escapeHTML(data.email || 'mwangalajohnny7@gmail.com')}</span></div>
+                    <div class="contact-list-item"><i class="fa-solid fa-house"></i><span>${escapeHTML(data.address || '55. AV Manono, Q. Industriel, C. Manika')}</span></div>
                 `;
-                document.getElementById('card-info').innerHTML = contactHTML;
-            }
+            } catch (e) { /* on garde les informations par défaut */ }
         }
         fetchContactData();
     </script>
