@@ -10,339 +10,264 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
     
-    <!-- FontAwesome pour les icônes -->
+    <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
         /* --- VARIABLES COULEURS --- */
         :root {
-            --primary-color: #1a2b4c; /* Bleu nuit profond (style cabinet) */
-            --accent-color: #b8860b; /* Doré/Sombre (accent) */
+            --primary-color: #1a2b4c; 
+            --accent-color: #b8860b; 
             --text-color: #333;
             --light-bg: #f8f9fa;
             --white: #ffffff;
+            --official-green: #006400;
+            --whatsapp-green: #25D366;
         }
 
-        /* --- RESET --- */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        /* --- RESET & BASE --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Lato', sans-serif; color: var(--text-color); line-height: 1.6; background-color: var(--white); }
+        h1, h2, h3 { font-family: 'Playfair Display', serif; color: var(--primary-color); }
+        a { text-decoration: none; color: inherit; }
 
-        body {
-            font-family: 'Lato', sans-serif;
-            color: var(--text-color);
-            line-height: 1.6;
-            background-color: var(--white);
-        }
-
-        h1, h2, h3 {
-            font-family: 'Playfair Display', serif;
-            color: var(--primary-color);
-        }
-
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
-
-        /* --- HEADER / NAVIGATION --- */
+        /* --- HEADER OFFICIEL --- */
         header {
-            position: fixed;
-            width: 100%;
-            top: 0;
             background: var(--white);
             box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
             z-index: 1000;
+            width: 100%;
+        }
+
+        .institutional-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
             padding: 15px 5%;
+            border-bottom: 1px solid #eee;
         }
 
-        .logo {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--primary-color);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
+        .logo-img { height: 70px; width: auto; object-fit: contain; border-radius: 50%; /* Arrondi pour le logo rond */ }
 
-        .logo span {
-            color: var(--accent-color);
-        }
+        .institutional-text { text-align: center; flex-grow: 1; padding: 0 20px; }
 
-        nav ul {
-            display: flex;
-            list-style: none;
-            gap: 30px;
-        }
-
-        nav ul li a {
-            font-weight: 700;
+        .institutional-text h1 {
+            font-family: 'Playfair Display', serif;
+            color: var(--official-green);
+            font-size: 1.4rem;
             text-transform: uppercase;
-            font-size: 0.9rem;
-            letter-spacing: 1px;
-            transition: color 0.3s;
-        }
-
-        nav ul li a:hover {
-            color: var(--accent-color);
-        }
-
-        /* --- HERO SECTION (Inspiré du site Tshibangu) --- */
-        .hero {
-            height: 80vh;
-            background: linear-gradient(rgba(26, 43, 76, 0.8), rgba(26, 43, 76, 0.8)), 
-                        url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
-            background-size: cover;
-            background-position: center;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            color: var(--white);
-            padding: 0 20px;
-            margin-top: 70px; /* Pour compenser le header fixe */
-        }
-
-        .hero h1 {
-            font-size: 3.5rem;
-            color: var(--white);
-            margin-bottom: 20px;
-            animation: fadeIn 1.5s ease;
-        }
-
-        .hero p {
-            font-size: 1.2rem;
-            max-width: 700px;
-            margin-bottom: 30px;
-            color: #ddd;
-        }
-
-        .btn {
-            background-color: var(--accent-color);
-            color: var(--white);
-            padding: 12px 30px;
-            border: none;
-            border-radius: 4px;
-            font-size: 1rem;
             font-weight: 700;
-            cursor: pointer;
-            transition: background 0.3s;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
         }
 
-        .btn:hover {
-            background-color: #9a6e08;
+        .institutional-text h2 { font-size: 1rem; color: #333; font-weight: 700; text-transform: uppercase; margin-bottom: 5px; }
+        .institutional-text h3 { font-size: 0.9rem; color: #555; font-weight: 500; text-transform: uppercase; font-style: italic; }
+
+        .tricolor-line {
+            height: 5px; width: 100%;
+            background: linear-gradient(to right, #007fff 33.33%, #f7d117 33.33%, #f7d117 66.66%, #ce1126 66.66%);
         }
 
-        /* --- SECTION À PROPOS --- */
-        .about {
-            padding: 80px 10%;
-            display: flex;
-            gap: 50px;
-            align-items: center;
+        /* Barre de Navigation */
+        .nav-bar { display: flex; justify-content: center; padding: 10px 0; background-color: var(--white); }
+        nav ul { display: flex; list-style: none; gap: 40px; }
+        nav ul li a {
+            font-weight: 700; text-transform: uppercase; font-size: 0.9rem; letter-spacing: 1px;
+            color: var(--primary-color); transition: color 0.3s; position: relative;
+        }
+        nav ul li a::after {
+            content: ''; position: absolute; width: 0; height: 2px; bottom: -5px;
+            left: 0; background-color: var(--accent-color); transition: width 0.3s;
+        }
+        nav ul li a:hover::after { width: 100%; }
+        nav ul li a:hover { color: var(--accent-color); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 50vh;
+            background: linear-gradient(rgba(26, 43, 76, 0.85), rgba(26, 43, 76, 0.85)), 
+                        url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover; background-position: center;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; color: var(--white); padding: 0 20px;
+        }
+        .hero h1 { font-size: 3rem; color: var(--white); margin-bottom: 10px; }
+        .hero p { font-size: 1.2rem; color: #ddd; font-weight: 300; }
+
+        /* --- SECTION PROFIL AVEC ARRIÈRE-PLAN LOGO --- */
+        .profile-section { 
+            position: relative; /* Nécessaire pour positionner l'arrière-plan */
+            padding: 80px 10%; 
+            display: flex; 
+            align-items: center; 
+            gap: 60px; 
             background-color: var(--white);
+            overflow: hidden; /* Empêche le logo de déborder de la section */
         }
 
-        .about-text {
-            flex: 1;
+        /* Ajout du logo en arrière-plan (Watermark) */
+        .profile-section::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            /* Utilisation de votre image 'guichet unique.jpg' */
+            background-image: url('guichet unique.jpg'); 
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            width: 500px;
+            height: 500px;
+            opacity: 0.08; /* Très transparent pour ne pas gêner la lecture */
+            z-index: 0;
+            pointer-events: none; /* Permet de cliquer à travers */
         }
 
-        .about-text h2 {
-            font-size: 2.5rem;
-            margin-bottom: 20px;
+        .profile-image-container { flex: 1; position: relative; z-index: 1; }
+        .profile-image-container img {
+            width: 100%; max-width: 400px; border-radius: 10px;
+            box-shadow: 20px 20px 0px var(--accent-color);
+            position: relative; z-index: 1; display: block; margin: 0 auto;
         }
+        
+        .profile-text { flex: 1.5; position: relative; z-index: 1; } /* z-index pour rester au-dessus du logo de fond */
+        .profile-text h2 { font-size: 2.5rem; margin-bottom: 10px; }
+        .profile-text .subtitle { font-size: 1.1rem; color: var(--accent-color); font-weight: 700; margin-bottom: 20px; text-transform: uppercase; }
+        .profile-text p { font-size: 1.1rem; color: #555; margin-bottom: 30px; text-align: justify; }
 
-        .about-text p {
-            margin-bottom: 15px;
-            font-size: 1.1rem;
-            color: #555;
+        .contact-list {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 15px;
+            background: var(--light-bg); padding: 25px; border-radius: 8px;
+            border-left: 5px solid var(--primary-color);
+            position: relative;
+            z-index: 1;
         }
+        .contact-list-item { display: flex; align-items: center; gap: 12px; font-size: 0.95rem; }
+        .contact-list-item i { color: var(--primary-color); font-size: 1.1rem; width: 20px; }
 
-        /* --- SECTION EXPERTISE / SERVICES --- */
-        .expertise {
-            background-color: var(--light-bg);
-            padding: 80px 10%;
-            text-align: center;
-        }
-
-        .expertise h2 {
-            font-size: 2.5rem;
-            margin-bottom: 50px;
-        }
-
-        .grid-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
-        }
-
+        /* --- SECTION EXPERTISE --- */
+        .expertise { background-color: var(--light-bg); padding: 80px 10%; text-align: center; position: relative; z-index: 1; }
+        .expertise h2 { font-size: 2.5rem; margin-bottom: 50px; }
+        .grid-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        
         .card {
-            background: var(--white);
-            padding: 40px 30px;
-            border-radius: 8px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-            transition: transform 0.3s, box-shadow 0.3s;
-            border-top: 4px solid var(--primary-color);
+            background: var(--white); padding: 40px 30px; border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05); border-top: 4px solid var(--primary-color);
+            transition: transform 0.3s;
+        }
+        .card:hover { transform: translateY(-5px); }
+        .card i { font-size: 2.5rem; color: var(--accent-color); margin-bottom: 20px; }
+        .card h3 { margin-bottom: 15px; font-size: 1.5rem; }
+
+        /* --- SECTION CONTACT --- */
+        .contact-section { padding: 60px 10%; background: var(--primary-color); color: white; text-align: center; }
+        .contact-section h2 { color: white; margin-bottom: 20px; }
+        .contact-section p { margin-bottom: 30px; }
+        
+        .btn-whatsapp {
+            background-color: var(--whatsapp-green); color: white;
+            padding: 15px 35px; border-radius: 50px; font-weight: bold;
+            font-size: 1.1rem; display: inline-flex; align-items: center; gap: 10px;
+            transition: background 0.3s, transform 0.3s;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+        }
+        .btn-whatsapp:hover { background-color: #128C7E; transform: scale(1.05); }
+
+        /* --- BOUTON WHATSAPP FLOTTANT --- */
+        .whatsapp-float {
+            position: fixed; width: 60px; height: 60px; bottom: 30px; right: 30px;
+            background-color: var(--whatsapp-green); color: #FFF; border-radius: 50px;
+            text-align: center; font-size: 30px; box-shadow: 2px 2px 3px #999;
+            z-index: 1000; display: flex; align-items: center; justify-content: center;
+            transition: background 0.3s, transform 0.3s;
+        }
+        .whatsapp-float:hover { background-color: #128C7E; transform: scale(1.1); }
+        
+        .whatsapp-float::before {
+            content: ''; position: absolute; width: 100%; height: 100%;
+            background-color: var(--whatsapp-green); border-radius: 50%; z-index: -1;
+            animation: pulse 2s infinite;
         }
 
-        .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-        }
-
-        .card i {
-            font-size: 2.5rem;
-            color: var(--accent-color);
-            margin-bottom: 20px;
-        }
-
-        .card h3 {
-            margin-bottom: 15px;
-            font-size: 1.5rem;
-        }
-
-        /* --- SECTION CONTACT (Données Supabase) --- */
-        .contact-section {
-            padding: 80px 10%;
-            background-color: var(--primary-color);
-            color: var(--white);
-        }
-
-        .contact-container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 40px;
-        }
-
-        .contact-info h2 {
-            font-size: 2.5rem;
-            color: var(--white);
-            margin-bottom: 30px;
-        }
-
-        .contact-details {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-
-        .contact-item {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            font-size: 1.1rem;
-        }
-
-        .contact-item i {
-            color: var(--accent-color);
-            font-size: 1.3rem;
-            width: 25px;
-            text-align: center;
-        }
-
-        .contact-item a {
-            color: #ddd;
-            transition: color 0.3s;
-        }
-
-        .contact-item a:hover {
-            color: var(--white);
-        }
-
-        .map-container {
-            flex: 1;
-            min-width: 300px;
-            height: 300px;
-            background: #2a3b5c; /* Placeholder pour carte */
-            border-radius: 8px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            border: 2px solid rgba(255,255,255,0.1);
-        }
-
-        .map-container p {
-            color: #aaa;
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.8; }
+            100% { transform: scale(1.5); opacity: 0; }
         }
 
         /* --- FOOTER --- */
-        footer {
-            background-color: #111;
-            color: #888;
-            text-align: center;
-            padding: 20px;
-            font-size: 0.9rem;
-        }
-
-        /* --- ANIMATIONS --- */
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+        footer { background-color: #111; color: #888; text-align: center; padding: 20px; font-size: 0.9rem; }
 
         /* --- RESPONSIVE --- */
         @media (max-width: 768px) {
-            header {
-                flex-direction: column;
-                padding: 10px;
-            }
-            nav ul {
-                margin-top: 15px;
-                gap: 15px;
-            }
-            .hero h1 {
-                font-size: 2.5rem;
-            }
-            .about {
-                flex-direction: column;
-                padding: 50px 5%;
-            }
-            .contact-container {
-                flex-direction: column;
-            }
-            .contact-info, .map-container {
-                width: 100%;
-            }
+            .institutional-header { flex-direction: column; text-align: center; padding: 15px; }
+            .institutional-text h1 { font-size: 1.1rem; }
+            .institutional-text h2 { font-size: 0.8rem; }
+            .logo-img { height: 50px; margin: 10px 0; }
+            nav ul { gap: 20px; flex-wrap: wrap; justify-content: center; }
+            .hero h1 { font-size: 2rem; }
+            .profile-section { flex-direction: column; padding: 50px 5%; text-align: center; }
+            .profile-section::before { width: 300px; height: 300px; } /* Réduire le logo sur mobile */
+            .contact-list { grid-template-columns: 1fr; text-align: left; }
+            .whatsapp-float { bottom: 20px; right: 20px; width: 50px; height: 50px; font-size: 25px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- HEADER -->
+    <!-- EN-TÊTE OFFICIEL -->
     <header>
-        <div class="logo">
-            <i class="fa-solid fa-scale-balanced"></i> Mw <span>ANGAL</span>
+        <div class="institutional-header">
+            <img src="drapeau.jfif" alt="Drapeau RDC" class="logo-img">
+            <div class="institutional-text">
+                <h1>République Démocratique du Congo</h1>
+                <h2>Ministère de la Justice et Garde Sceaux</h2>
+                <h3>Guichet Unique de Création d'Entreprise</h3>
+            </div>
+            <!-- LE NOUVEAU LOGO EST ICI -->
+            <img src="guichet unique.jpg" alt="Logo Guichet Unique" class="logo-img">
         </div>
-        <nav>
-            <ul>
-                <li><a href="#about">À Propos</a></li>
-                <li><a href="#expertise">Expertise</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
+        <div class="tricolor-line"></div>
+        <div class="nav-bar">
+            <nav>
+                <ul>
+                    <li><a href="#profile">Profil</a></li>
+                    <li><a href="#expertise">Expertise</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
 
     <!-- HERO SECTION -->
     <section class="hero">
-        <h1 id="hero-name">Maître Johnny MWANGAL</h1>
-        <p id="hero-title">Conseiller d'entreprise GUC/Kolwezi</p>
-        <a href="#contact" class="btn">Prendre Contact</a>
+        <h1>Maître Johnny MWANGAL</h1>
+        <p>Conseiller d'entreprise GUC/Kolwezi</p>
     </section>
 
-    <!-- SECTION À PROPOS (Données statiques pour l'instant, mais peut être dynamisé) -->
-    <section class="about" id="about">
-        <div class="about-text">
-            <h2>Votre Partenaire Juridique</h2>
-            <p>Basé à Kolwezi, au cœur du secteur industriel du Lualaba, j'accompagne les entreprises dans leurs démarches juridiques, de la création à la gestion des contentieux.</p>
-            <p>Mon expertise couvre les domaines du droit des affaires, du droit minier et du conseil stratégique pour les investisseurs locaux et internationaux.</p>
-            <p>Spécialisé dans le Guichet Unique de Création d'Entreprise (GUC), je facilite l'installation et la conformité de vos structures en République Démocratique du Congo.</p>
+    <!-- SECTION PROFIL (Avec le logo en arrière-plan) -->
+    <section class="profile-section" id="profile">
+        <div class="profile-image-container">
+            <img src="johnny.jpeg" alt="Maître Johnny MWANGAL">
+        </div>
+        <div class="profile-text">
+            <h2>Maître Johnny MWANGAL</h2>
+            <p class="subtitle">Conseiller d'entreprise GUC/Kolwezi</p>
+            <p>
+                Basé à Kolwezi, j'accompagne les entrepreneurs et les entreprises dans leurs démarches juridiques et administratives. 
+                En tant que Conseiller au Guichet Unique de Création d'Entreprise (GUC), je facilite l'installation, 
+                la conformité et le développement de vos activités en République Démocratique du Congo.
+            </p>
+            <div class="contact-list" id="card-info">
+                <div class="contact-list-item"><i class="fa-solid fa-phone"></i><span>+243 976 269 494</span></div>
+                <div class="contact-list-item"><i class="fa-solid fa-phone"></i><span>+243 972 399 476</span></div>
+                <div class="contact-list-item"><i class="fa-solid fa-envelope"></i><span>mwangalajohnny7@gmail.com</span></div>
+                <div class="contact-list-item"><i class="fa-solid fa-house"></i><span>55. AV Manono, Q. Industriel, C. Manika</span></div>
+            </div>
         </div>
     </section>
 
@@ -368,82 +293,47 @@
         </div>
     </section>
 
-    <!-- SECTION CONTACT (Connectée à Supabase) -->
+    <!-- SECTION CONTACT -->
     <section class="contact-section" id="contact">
-        <div class="contact-container">
-            <div class="contact-info">
-                <h2>Contactez-nous</h2>
-                <div class="contact-details" id="supabase-data">
-                    <!-- Les données seront injectées ici par JavaScript -->
-                    <p>Chargement des données...</p>
-                </div>
-            </div>
-            <div class="map-container">
-                <!-- Vous pouvez mettre une iframe Google Maps ici -->
-                <p><i class="fa-solid fa-map-location-dot"></i> Kolwezi, Lualaba, RDC</p>
-            </div>
-        </div>
+        <h2>Prêt à démarrer votre projet ?</h2>
+        <p>Contactez-moi directement sur WhatsApp pour une réponse rapide.</p>
+        
+        <a href="https://wa.me/243976279494" target="_blank" class="btn-whatsapp">
+            <i class="fa-brands fa-whatsapp"></i> Discuter sur WhatsApp
+        </a>
     </section>
 
-    <!-- FOOTER -->
     <footer>
         <p>&copy; 2024 Maître Johnny MWANGAL. Tous droits réservés.</p>
     </footer>
 
+    <!-- BOUTON WHATSAPP FLOTTANT -->
+    <a href="https://wa.me/243976279494" class="whatsapp-float" target="_blank" rel="noopener noreferrer">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
     <!-- SCRIPT SUPABASE -->
     <script type="module">
-        // Remplacez ces valeurs par celles de votre projet Supabase
         const SUPABASE_URL = 'VOTRE_URL_SUPABASE';
         const SUPABASE_ANON_KEY = 'VOTRE_CLE_ANON';
 
-        // Importation de la bibliothèque Supabase via CDN
         import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
-
         const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
         async function fetchContactData() {
-            // On suppose que la table s'appelle 'profiles' et qu'on veut la première ligne
-            const { data, error } = await supabase
-                .from('profiles') 
-                .select('*')
-                .limit(1)
-                .single();
-
-            if (error) {
-                console.error('Erreur lors de la récupération des données:', error);
-                document.getElementById('supabase-data').innerHTML = '<p>Erreur de connexion à la base de données.</p>';
-                return;
-            }
+            const { data, error } = await supabase.from('profiles').select('*').limit(1).single();
+            if (error) return; 
 
             if (data) {
-                // Mise à jour du titre dans le Hero
-                if(data.name) document.getElementById('hero-name').textContent = data.name;
-                if(data.title) document.getElementById('hero-title').textContent = data.title;
-
-                // Construction du bloc de contact
                 const contactHTML = `
-                    <div class="contact-item">
-                        <i class="fa-solid fa-phone"></i>
-                        <a href="tel:${data.phone1}">${data.phone1}</a>
-                    </div>
-                    <div class="contact-item">
-                        <i class="fa-solid fa-phone"></i>
-                        <a href="tel:${data.phone2}">${data.phone2}</a>
-                    </div>
-                    <div class="contact-item">
-                        <i class="fa-solid fa-envelope"></i>
-                        <a href="mailto:${data.email}">${data.email}</a>
-                    </div>
-                    <div class="contact-item">
-                        <i class="fa-solid fa-house"></i>
-                        <span>${data.address}</span>
-                    </div>
+                    <div class="contact-list-item"><i class="fa-solid fa-phone"></i><span>${data.phone1 || '+243 976 269 494'}</span></div>
+                    <div class="contact-list-item"><i class="fa-solid fa-phone"></i><span>${data.phone2 || '+243 972 399 476'}</span></div>
+                    <div class="contact-list-item"><i class="fa-solid fa-envelope"></i><span>${data.email || 'mwangalajohnny7@gmail.com'}</span></div>
+                    <div class="contact-list-item"><i class="fa-solid fa-house"></i><span>${data.address || '55. AV Manono, Q. Industriel, C. Manika'}</span></div>
                 `;
-                document.getElementById('supabase-data').innerHTML = contactHTML;
+                document.getElementById('card-info').innerHTML = contactHTML;
             }
         }
-
-        // Lancer la fonction au chargement de la page
         fetchContactData();
     </script>
 </body>
