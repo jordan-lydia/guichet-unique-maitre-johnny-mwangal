@@ -50,7 +50,7 @@
             border-bottom: 1px solid #eee;
         }
 
-        .logo-img { height: 70px; width: auto; object-fit: contain; border-radius: 50%; /* Arrondi pour le logo rond */ }
+        .logo-img { height: 70px; width: auto; object-fit: contain; border-radius: 50%; }
 
         .institutional-text { text-align: center; flex-grow: 1; padding: 0 20px; }
 
@@ -73,59 +73,130 @@
         }
 
         /* Barre de Navigation */
-        .nav-bar { display: flex; justify-content: center; padding: 10px 0; background-color: var(--white); }
+        .nav-bar { display: flex; justify-content: center; padding: 15px 0; background-color: var(--white); }
         nav ul { display: flex; list-style: none; gap: 40px; }
         nav ul li a {
             font-weight: 700; text-transform: uppercase; font-size: 0.9rem; letter-spacing: 1px;
             color: var(--primary-color); transition: color 0.3s; position: relative;
+            padding-bottom: 5px;
         }
+        
+        /* Effet de survol et lien actif */
         nav ul li a::after {
-            content: ''; position: absolute; width: 0; height: 2px; bottom: -5px;
+            content: ''; position: absolute; width: 0; height: 2px; bottom: 0;
             left: 0; background-color: var(--accent-color); transition: width 0.3s;
         }
-        nav ul li a:hover::after { width: 100%; }
-        nav ul li a:hover { color: var(--accent-color); }
+        nav ul li a:hover::after, nav ul li a.active::after { width: 100%; }
+        nav ul li a:hover, nav ul li a.active { color: var(--accent-color); }
 
-        /* --- HERO SECTION --- */
-        .hero {
-            height: 50vh;
-            background: linear-gradient(rgba(26, 43, 76, 0.85), rgba(26, 43, 76, 0.85)), 
-                        url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
-            background-size: cover; background-position: center;
-            display: flex; flex-direction: column; justify-content: center; align-items: center;
-            text-align: center; color: var(--white); padding: 0 20px;
-        }
-        .hero h1 { font-size: 3rem; color: var(--white); margin-bottom: 10px; }
-        .hero p { font-size: 1.2rem; color: #ddd; font-weight: 300; }
-
-        /* --- SECTION PROFIL AVEC ARRIÈRE-PLAN LOGO --- */
-        .profile-section { 
-            position: relative; /* Nécessaire pour positionner l'arrière-plan */
-            padding: 80px 10%; 
-            display: flex; 
-            align-items: center; 
-            gap: 60px; 
-            background-color: var(--white);
-            overflow: hidden; /* Empêche le logo de déborder de la section */
+        /* --- CARROUSEL (HERO SECTION) --- */
+        .hero-carousel {
+            position: relative;
+            height: 60vh; /* Hauteur du carrousel */
+            width: 100%;
+            overflow: hidden;
+            background-color: var(--primary-color);
         }
 
-        /* Ajout du logo en arrière-plan (Watermark) */
-        .profile-section::before {
+        .carousel-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 20px;
+        }
+
+        /* L'image de fond de chaque slide */
+        .carousel-slide::before {
             content: '';
             position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            /* Utilisation de votre image 'guichet unique.jpg' */
-            background-image: url('guichet unique.jpg'); 
-            background-size: contain;
-            background-repeat: no-repeat;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-size: cover;
             background-position: center;
-            width: 500px;
-            height: 500px;
-            opacity: 0.08; /* Très transparent pour ne pas gêner la lecture */
-            z-index: 0;
-            pointer-events: none; /* Permet de cliquer à travers */
+            z-index: -2;
+        }
+
+        /* L'overlay sombre pour lire le texte */
+        .carousel-slide::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(rgba(26, 43, 76, 0.85), rgba(26, 43, 76, 0.85));
+            z-index: -1;
+        }
+
+        /* Slide Active (Visible) */
+        .carousel-slide.active { opacity: 1; }
+
+        /* --- PERSONNALISATION DES IMAGES DU CARROUSEL ICI --- */
+        /* Remplacez les URLs par vos propres images (ex: url('image2.jpg')) */
+        .slide-1::before { background-image: url('guichet unique.jpg'); }
+        .slide-2::before { background-image: url('jrd.jfif'); }
+        .slide-3::before { background-image: url('br.jfif'); }
+        .slide-4::before { background-image: url('logo.jpeg'); }
+
+        .carousel-content { z-index: 10; max-width: 800px; }
+        .carousel-content h1 { font-size: 3.5rem; color: var(--white); margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+        .carousel-content p { font-size: 1.3rem; color: #f0f0f0; font-weight: 300; text-shadow: 1px 1px 3px rgba(0,0,0,0.5); }
+
+        /* Boutons de navigation du carrousel */
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.3);
+            color: white;
+            border: none;
+            padding: 15px;
+            cursor: pointer;
+            font-size: 1.5rem;
+            z-index: 20;
+            transition: background 0.3s;
+            border-radius: 50%;
+        }
+        .carousel-btn:hover { background: rgba(184, 134, 11, 0.8); }
+        .btn-prev { left: 20px; }
+        .btn-next { right: 20px; }
+
+        /* Points indicateurs */
+        .carousel-dots {
+            position: absolute;
+            bottom: 20px;
+            width: 100%;
+            text-align: center;
+            z-index: 20;
+        }
+        .dot {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            margin: 0 5px;
+            background-color: rgba(255,255,255,0.5);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .dot.active { background-color: var(--accent-color); transform: scale(1.2); }
+
+        /* --- SECTION PROFIL --- */
+        .profile-section { 
+            position: relative; padding: 80px 10%; display: flex; align-items: center; gap: 60px; 
+            background-color: var(--white); overflow: hidden;
+        }
+
+        .profile-section::before {
+            content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            background-image: url('guichet unique.jpg'); background-size: contain; background-repeat: no-repeat;
+            width: 500px; height: 500px; opacity: 0.08; z-index: 0; pointer-events: none;
         }
 
         .profile-image-container { flex: 1; position: relative; z-index: 1; }
@@ -135,7 +206,7 @@
             position: relative; z-index: 1; display: block; margin: 0 auto;
         }
         
-        .profile-text { flex: 1.5; position: relative; z-index: 1; } /* z-index pour rester au-dessus du logo de fond */
+        .profile-text { flex: 1.5; position: relative; z-index: 1; }
         .profile-text h2 { font-size: 2.5rem; margin-bottom: 10px; }
         .profile-text .subtitle { font-size: 1.1rem; color: var(--accent-color); font-weight: 700; margin-bottom: 20px; text-transform: uppercase; }
         .profile-text p { font-size: 1.1rem; color: #555; margin-bottom: 30px; text-align: justify; }
@@ -143,9 +214,7 @@
         .contact-list {
             display: grid; grid-template-columns: 1fr 1fr; gap: 15px;
             background: var(--light-bg); padding: 25px; border-radius: 8px;
-            border-left: 5px solid var(--primary-color);
-            position: relative;
-            z-index: 1;
+            border-left: 5px solid var(--primary-color); position: relative; z-index: 1;
         }
         .contact-list-item { display: flex; align-items: center; gap: 12px; font-size: 0.95rem; }
         .contact-list-item i { color: var(--primary-color); font-size: 1.1rem; width: 20px; }
@@ -182,7 +251,7 @@
         .whatsapp-float {
             position: fixed; width: 60px; height: 60px; bottom: 30px; right: 30px;
             background-color: var(--whatsapp-green); color: #FFF; border-radius: 50px;
-            text-align: center; font-size: 30px; box-shadow: 2px 2px 3px #999;
+            text-align: center; font-size: 30px; box-shadow: 2px 2px 10px rgba(0,0,0,0.3);
             z-index: 1000; display: flex; align-items: center; justify-content: center;
             transition: background 0.3s, transform 0.3s;
         }
@@ -209,9 +278,11 @@
             .institutional-text h2 { font-size: 0.8rem; }
             .logo-img { height: 50px; margin: 10px 0; }
             nav ul { gap: 20px; flex-wrap: wrap; justify-content: center; }
-            .hero h1 { font-size: 2rem; }
+            .carousel-content h1 { font-size: 2rem; }
+            .carousel-content p { font-size: 1rem; }
+            .carousel-btn { display: none; } /* Cache les flèches sur mobile */
             .profile-section { flex-direction: column; padding: 50px 5%; text-align: center; }
-            .profile-section::before { width: 300px; height: 300px; } /* Réduire le logo sur mobile */
+            .profile-section::before { width: 300px; height: 300px; }
             .contact-list { grid-template-columns: 1fr; text-align: left; }
             .whatsapp-float { bottom: 20px; right: 20px; width: 50px; height: 50px; font-size: 25px; }
         }
@@ -228,28 +299,69 @@
                 <h2>Ministère de la Justice et Garde Sceaux</h2>
                 <h3>Guichet Unique de Création d'Entreprise</h3>
             </div>
-            <!-- LE NOUVEAU LOGO EST ICI -->
-            <img src="guichet unique.jpg" alt="Logo Guichet Unique" class="logo-img">
+            <img src="logo_guichet.jfif" alt="Logo Guichet Unique" class="logo-img">
         </div>
         <div class="tricolor-line"></div>
+        
+        <!-- Menu avec liens actifs -->
         <div class="nav-bar">
             <nav>
                 <ul>
-                    <li><a href="#profile">Profil</a></li>
-                    <li><a href="#expertise">Expertise</a></li>
-                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#profile" class="nav-link">Profil</a></li>
+                    <li><a href="#expertise" class="nav-link">Expertise</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
                 </ul>
             </nav>
         </div>
     </header>
 
-    <!-- HERO SECTION -->
-    <section class="hero">
-        <h1>Maître Johnny MWANGAL</h1>
-        <p>Conseiller d'entreprise GUC/Kolwezi</p>
+    <!-- CARROUSEL D'ACCUEIL -->
+    <section class="hero-carousel">
+        <!-- Slide 1 -->
+        <div class="carousel-slide slide-1 active">
+            <div class="carousel-content">
+                <h1>Maître Johnny MWANGAL</h1>
+                <p>Conseiller d'entreprise GUC/Kolwezi</p>
+            </div>
+        </div>
+        
+        <!-- Slide 2 -->
+        <div class="carousel-slide slide-2">
+            <div class="carousel-content">
+                <h1>Votre Partenaire Juridique</h1>
+                <p>Expertise et accompagnement sur mesure pour vos projets.</p>
+            </div>
+        </div>
+        
+        <!-- Slide 3 -->
+        <div class="carousel-slide slide-3">
+            <div class="carousel-content">
+                <h1>Création d'Entreprise</h1>
+                <p>Simplifiez vos démarches administratives en RDC.</p>
+            </div>
+        </div>
+        
+        <!-- Slide 4 -->
+        <div class="carousel-slide slide-4">
+            <div class="carousel-content">
+                <h1>Conseil Stratégique</h1>
+                <p>Un accompagnement dédié aux investisseurs et entrepreneurs.</p>
+            </div>
+        </div>
+
+        <!-- Contrôles du carrousel -->
+        <button class="carousel-btn btn-prev" id="prevBtn"><i class="fa-solid fa-chevron-left"></i></button>
+        <button class="carousel-btn btn-next" id="nextBtn"><i class="fa-solid fa-chevron-right"></i></button>
+        
+        <div class="carousel-dots">
+            <span class="dot active" data-slide="0"></span>
+            <span class="dot" data-slide="1"></span>
+            <span class="dot" data-slide="2"></span>
+            <span class="dot" data-slide="3"></span>
+        </div>
     </section>
 
-    <!-- SECTION PROFIL (Avec le logo en arrière-plan) -->
+    <!-- SECTION PROFIL -->
     <section class="profile-section" id="profile">
         <div class="profile-image-container">
             <img src="johnny.jpeg" alt="Maître Johnny MWANGAL">
@@ -312,8 +424,78 @@
         <i class="fa-brands fa-whatsapp"></i>
     </a>
 
-    <!-- SCRIPT SUPABASE -->
+    <!-- SCRIPT SUPABASE & CARROUSEL -->
     <script type="module">
+        /* --- LOGIQUE DU CARROUSEL --- */
+        const slides = document.querySelectorAll('.carousel-slide');
+        const dots = document.querySelectorAll('.dot');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        let currentSlide = 0;
+        let slideInterval;
+
+        function showSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            slides[index].classList.add('active');
+            dots[index].classList.add('active');
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+            showSlide(currentSlide);
+        }
+
+        function startCarousel() {
+            slideInterval = setInterval(nextSlide, 5000); // Change d'image toutes les 5 secondes
+        }
+
+        function stopCarousel() {
+            clearInterval(slideInterval);
+        }
+
+        nextBtn.addEventListener('click', () => { nextSlide(); stopCarousel(); startCarousel(); });
+        prevBtn.addEventListener('click', () => { prevSlide(); stopCarousel(); startCarousel(); });
+
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                currentSlide = index;
+                showSlide(currentSlide);
+                stopCarousel();
+                startCarousel();
+            });
+        });
+
+        startCarousel(); // Lance le carrousel au chargement
+
+        /* --- GESTION DU MENU ACTIF (SCROLL SPY) --- */
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        /* --- LOGIQUE SUPABASE --- */
         const SUPABASE_URL = 'VOTRE_URL_SUPABASE';
         const SUPABASE_ANON_KEY = 'VOTRE_CLE_ANON';
 
